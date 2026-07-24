@@ -1,0 +1,33 @@
+---
+- name: Automated Application Deployment
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Install Nginx
+      yum:
+        name: nginx
+        state: present
+
+    - name: Start and Enable Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy Custom Webpage
+      copy:
+        dest: /usr/share/nginx/html/index.html
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Event Management Portal</title>
+          </head>
+          <body>
+              <h1>Event Management Portal</h1>
+              <h2>Automated Deployment using Ansible</h2>
+              <p>Welcome to my AWS Linux DevOps Project.</p>
+          </body>
+          </html>

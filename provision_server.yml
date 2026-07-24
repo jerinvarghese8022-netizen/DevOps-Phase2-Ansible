@@ -1,0 +1,56 @@
+---
+- name: Server Provisioning
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Update all packages
+      dnf:
+        name: "*"
+        state: latest
+
+    - name: Install required packages
+      dnf:
+        name:
+          - git
+          - nginx
+          - vim
+          - wget
+        state: present
+
+    - name: Create developer user
+      user:
+        name: developer
+        shell: /bin/bash
+        state: present
+
+    - name: Create project directory
+      file:
+        path: /opt/event-management
+        state: directory
+        owner: developer
+        group: developer
+        mode: '0755'
+
+    - name: Deploy application page
+      copy:
+        dest: /usr/share/nginx/html/index.html
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Event Management Portal</title>
+          </head>
+          <body>
+              <h1>Server Provisioned Successfully</h1>
+              <h2>Using Ansible</h2>
+              <p>DevOps Capstone Project</p>
+          </body>
+          </html>
+
+    - name: Enable and start Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
